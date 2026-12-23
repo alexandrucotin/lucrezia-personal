@@ -28,6 +28,16 @@ Trascinale per cambiare l'ordine; elimina una riga per nascondere una
 sezione, aggiungi una riga per farla ricomparire. I numeri (01, 02…) si
 aggiornano da soli.
 
+### La sezione e il badge PriceLabs
+
+- **Sezione nella home**: in _Home → Sezione PriceLabs_ si cambiano titolo,
+  descrizione e foto di sfondo. Senza foto compare lo sfondo disegnato, con
+  prezzi e curva. Togli la spunta a _Mostra questa sezione_ per nasconderla: i
+  testi restano salvati. La posizione si cambia da _Sezioni della home_.
+- **Badge nel piè di pagina**: in _Generale e contatti → Badge PriceLabs_ c'è la
+  spunta per mostrarlo o nasconderlo, e il link al profilo, usato anche dal
+  badge della home.
+
 ### Grassetto, corsivo e link
 
 I testi lunghi (risposte alle domande frequenti, paragrafi, "Per chi non è",

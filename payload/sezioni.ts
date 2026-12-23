@@ -10,6 +10,7 @@ import {
   foto,
   fotoFacoltativa,
   gruppo,
+  indirizzoWeb,
   meta,
   mostra,
   paragrafo,
@@ -85,6 +86,24 @@ export const generale = sezione("generale", "Generale e contatti", "Generale", "
     minimo: 1,
   }),
   gruppo("footer", "Piè di pagina", [paragrafo("descrizione", "Testo del piè di pagina")]),
+  gruppo(
+    "pricelabs",
+    "Badge PriceLabs",
+    [
+      mostra(
+        "mostraNelFooter",
+        "Mostra il badge nel piè di pagina",
+        "Il badge piccolo sotto il testo del piè di pagina, su tutte le pagine. Spento, non compare.",
+        { acceso: true }
+      ),
+      indirizzoWeb(
+        "link",
+        "Link del badge",
+        "Il tuo profilo nella directory dei partner PriceLabs. Vale per il piè di pagina e per la sezione della home."
+      ),
+    ],
+    "La sezione PriceLabs della home si modifica in Home."
+  ),
   gruppo(
     "invitoFinale",
     "Invito finale",
@@ -190,6 +209,21 @@ export const home = sezione("home", "Home", "Pagine", "/", [
     paragrafo("titolo", "Titolo"),
     paragrafo("sottotitolo", "Sottotitolo"),
     testo("link", "Link"),
+  ]),
+  gruppo("pricelabs", "Sezione PriceLabs", [
+    mostra(
+      "mostra",
+      "Mostra questa sezione",
+      "Spento, la sezione non compare nella home. Testi e foto restano salvati qui sotto.",
+      { acceso: true }
+    ),
+    paragrafo("titolo", "Titolo"),
+    paragrafo("descrizione", "Descrizione"),
+    fotoFacoltativa(
+      "sfondo",
+      "Foto di sfondo",
+      "Facoltativa. Compare leggermente sfocata dietro il riquadro. Meglio una foto orizzontale. Lascia vuoto per usare lo sfondo disegnato, con prezzi e curva."
+    ),
   ]),
   gruppo("chiSono", "Sezione chi sono", [
     testo("occhiello", "Occhiello"),

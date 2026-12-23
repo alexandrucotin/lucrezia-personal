@@ -6,10 +6,12 @@ import { KpiPanel } from "@/components/charts/kpi-panel";
 import { PickupCurve } from "@/components/charts/pickup-curve";
 import { PortfolioMatrix } from "@/components/charts/portfolio-matrix";
 import { PricingCalendar } from "@/components/charts/pricing-calendar";
+import { BadgePricelabs } from "@/components/site/badge-pricelabs";
 import { CaseScroller } from "@/components/site/case-scroller";
 import { FotoRitagliata } from "@/components/site/foto-ritagliata";
 import { ImmagineGrafico } from "@/components/site/immagine-grafico";
 import { MethodSticky } from "@/components/site/method-sticky";
+import { SfondoPrezzi } from "@/components/site/sfondo-prezzi";
 import { TestoRicco } from "@/components/site/testo-ricco";
 import { ActionLink, TextLink } from "@/components/ui/action";
 import { Display, Eyebrow, Lead, Section } from "@/components/ui/section";
@@ -218,6 +220,50 @@ export default async function HomePage() {
         </Section>
       </>
     ),
+    pricelabs: home.pricelabs.mostra ? (
+      <>
+        {/* ---------------------------------------------------------------
+            PriceLabs: un riquadro su uno sfondo pieno. Senza numero, come la
+            fascia clienti. Lo sfondo e' disegnato, o una foto dal pannello;
+            in entrambi i casi appena sfocato, perche' resti in secondo piano
+            (l'ingrandimento nasconde i bordi sfumati dalla sfocatura).
+        ---------------------------------------------------------------- */}
+        <Section
+          id="pricelabs"
+          tone="sage"
+          rhythm="loose"
+          className="relative isolate overflow-hidden py-30 sm:py-36 lg:py-44"
+        >
+          <div aria-hidden="true" className="absolute inset-0 -z-10 scale-[1.02] blur-[2px]">
+            {home.pricelabs.sfondo ? (
+              <>
+                <FotoRitagliata
+                  foto={home.pricelabs.sfondo}
+                  alt=""
+                  riquadri={[{ larghezza: "100vw", altezza: "40rem" }]}
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-ink/20" />
+              </>
+            ) : (
+              <SfondoPrezzi className="size-full" />
+            )}
+          </div>
+
+          <div className="shell">
+            <Reveal className="grid gap-8 bg-paper px-6 py-9 text-ink sm:p-12 lg:grid-cols-[15rem_1fr] lg:items-center lg:gap-18 lg:p-16">
+              <BadgePricelabs link={generale.pricelabs.link} className="w-60" />
+              <div>
+                <Display level={2} size="d3">
+                  {home.pricelabs.titolo}
+                </Display>
+                <p className="measure-wide mt-4 text-ink-soft">{home.pricelabs.descrizione}</p>
+              </div>
+            </Reveal>
+          </div>
+        </Section>
+      </>
+    ) : null,
     chiSono: (
       <>
         {/* ---------------------------------------------------------------

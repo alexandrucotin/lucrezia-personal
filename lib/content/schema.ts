@@ -120,6 +120,10 @@ export const generaleSchema = z.object({
   strumenti: testi,
   navigazione: z.array(z.object({ href: testo, label: testo })),
   footer: z.object({ descrizione: testo }),
+  pricelabs: z.object({
+    mostraNelFooter: interruttore,
+    link: z.url("deve essere un indirizzo completo"),
+  }),
   invitoFinale: z.object({
     occhiello: testo,
     titolo: testo,
@@ -171,6 +175,12 @@ export const homeSchema = z.object({
     titolo: testo,
     sottotitolo: testo,
     link: testo,
+  }),
+  pricelabs: z.object({
+    mostra: interruttore,
+    titolo: testo,
+    descrizione: testo,
+    sfondo: fotoFacoltativa,
   }),
   chiSono: z
     .object({
