@@ -355,7 +355,7 @@ export interface Home {
    */
   ordine?:
     | {
-        sezione: 'clienti' | 'diagnosi' | 'servizi' | 'risultati' | 'metodo' | 'chiSono' | 'contatti';
+        sezione: 'clienti' | 'diagnosi' | 'servizi' | 'risultati' | 'metodo' | 'pricelabs' | 'chiSono' | 'contatti';
         id?: string | null;
       }[]
     | null;
@@ -422,6 +422,18 @@ export interface Home {
     titolo: string;
     sottotitolo: string;
     link: string;
+  };
+  pricelabs: {
+    /**
+     * Spento, la sezione non compare nella home. Testi e foto restano salvati qui sotto.
+     */
+    mostra?: boolean | null;
+    titolo: string;
+    descrizione: string;
+    /**
+     * Facoltativa. Compare leggermente sfocata dietro il riquadro. Meglio una foto orizzontale. Lascia vuoto per usare lo sfondo disegnato, con prezzi e curva.
+     */
+    sfondo?: (number | null) | Media;
   };
   chiSono: {
     occhiello: string;
@@ -1088,6 +1100,19 @@ export interface Generale {
     descrizione: string;
   };
   /**
+   * La sezione PriceLabs della home si modifica in Home.
+   */
+  pricelabs: {
+    /**
+     * Il badge piccolo sotto il testo del piè di pagina, su tutte le pagine. Spento, non compare.
+     */
+    mostraNelFooter?: boolean | null;
+    /**
+     * Il tuo profilo nella directory dei partner PriceLabs. Vale per il piè di pagina e per la sezione della home.
+     */
+    link: string;
+  };
+  /**
    * Il riquadro verde in fondo a ogni pagina
    */
   invitoFinale: {
@@ -1183,6 +1208,14 @@ export interface HomeSelect<T extends boolean = true> {
         titolo?: T;
         sottotitolo?: T;
         link?: T;
+      };
+  pricelabs?:
+    | T
+    | {
+        mostra?: T;
+        titolo?: T;
+        descrizione?: T;
+        sfondo?: T;
       };
   chiSono?:
     | T
@@ -1656,6 +1689,12 @@ export interface GeneraleSelect<T extends boolean = true> {
     | T
     | {
         descrizione?: T;
+      };
+  pricelabs?:
+    | T
+    | {
+        mostraNelFooter?: T;
+        link?: T;
       };
   invitoFinale?:
     | T

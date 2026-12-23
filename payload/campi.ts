@@ -28,6 +28,19 @@ export const testo = (name: string, label: string, description?: string): Field 
   ...descrizione(description),
 })
 
+/** Indirizzo completo di un altro sito. Lo si controlla gia' nel pannello:
+    un link scritto male bloccherebbe l'aggiornamento di tutte le pagine. */
+export const indirizzoWeb = (name: string, label: string, description?: string): Field => ({
+  name,
+  label,
+  type: "text",
+  required: true,
+  validate: (valore: unknown) =>
+    (typeof valore === "string" && /^https?:\/\//.test(valore) && URL.canParse(valore)) ||
+    "Scrivi un indirizzo completo, per esempio https://esempio.it",
+  ...descrizione(description),
+})
+
 export const paragrafo = (name: string, label: string, description?: string): Field => ({
   name,
   label,
@@ -177,11 +190,16 @@ export const fotoFacoltativa = (name: string, label: string, description: string
 
 /* Interruttore per mostrare o nascondere un blocco. Spento, il blocco
    sparisce dal sito ma i suoi testi restano salvati nel pannello. */
-export const mostra = (name: string, label: string, description: string): Field => ({
+export const mostra = (
+  name: string,
+  label: string,
+  description: string,
+  { acceso = false }: { acceso?: boolean } = {}
+): Field => ({
   name,
   label,
   type: "checkbox",
-  defaultValue: false,
+  defaultValue: acceso,
   admin: { description },
 })
 

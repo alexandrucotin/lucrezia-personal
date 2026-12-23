@@ -10,6 +10,7 @@ export const SEZIONI_HOME = [
   { value: "servizi", label: "Servizi" },
   { value: "risultati", label: "Risultati (casi studio)" },
   { value: "metodo", label: "Metodo" },
+  { value: "pricelabs", label: "PriceLabs" },
   { value: "chiSono", label: "Chi sono" },
   { value: "contatti", label: "Invito finale e prossimi passi" },
 ] as const

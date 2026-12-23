@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { BadgePricelabs } from "@/components/site/badge-pricelabs";
 import { getContenuti } from "@/lib/content";
 
 const legalNav = [
@@ -22,6 +23,9 @@ export async function Footer() {
                   cosi' quello che si scrive e' esattamente quello che si legge. */}
               {generale.footer.descrizione}
             </p>
+            {generale.pricelabs.mostraNelFooter ? (
+              <BadgePricelabs link={generale.pricelabs.link} className="mt-8 w-46" />
+            ) : null}
           </div>
 
           <nav aria-label="Pagine" className="text-sm">
