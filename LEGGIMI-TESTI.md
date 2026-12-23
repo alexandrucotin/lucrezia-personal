@@ -159,3 +159,9 @@ come sono state provate quelle in `payload/migrazioni/`.
 
 Si tocca in due punti: la sezione in `payload/sezioni.ts` e lo schema in
 `lib/content/schema.ts`. Poi si crea la migrazione.
+
+Se il campo è obbligatorio, la migrazione deve anche dargli un valore iniziale:
+senza, le pagine non si rigenerano. In sviluppo lo schema si allinea senza
+eseguire le migrazioni, quindi su un database locale già esistente quel valore
+manca e il sito dà errore: scrivilo dal pannello, oppure riparti da una copia
+aggiornata e lancia `npx payload migrate`.
